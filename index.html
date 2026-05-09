@@ -1,0 +1,1288 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>WebMed Healthcare System</title>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#333;
+      overflow-x:hidden;
+    }
+
+    header{
+      background:#0d6efd;
+      color:white;
+      padding:15px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    nav{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      opacity:.8;
+    }
+
+    .page{
+      display:none;
+      padding:35px;
+      min-height:100vh;
+      animation:fade .4s ease;
+    }
+
+    .active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .hero{
+      height:85vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+
+      background:
+      linear-gradient(rgba(13,110,253,.75),rgba(13,110,253,.75)),
+      url('https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1600&auto=format&fit=crop')
+      center/cover;
+
+      border-radius:20px;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content{
+      max-width:650px;
+    }
+
+    .hero h1{
+      font-size:55px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:20px;
+      line-height:1.6;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      padding:14px 25px;
+      border:none;
+      border-radius:10px;
+      background:#0d6efd;
+      color:white;
+      cursor:pointer;
+      transition:.3s;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-light{
+      background:white;
+      color:#0d6efd;
+      margin-left:10px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card i{
+      font-size:40px;
+      color:#0d6efd;
+      margin-bottom:20px;
+    }
+
+    h2{
+      color:#0d6efd;
+      margin-bottom:20px;
+      font-size:35px;
+    }
+
+    .login-container{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:80vh;
+    }
+
+    .login-box{
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      width:100%;
+      max-width:420px;
+      box-shadow:0 5px 20px rgba(0,0,0,.15);
+    }
+
+    input,
+    textarea,
+    select{
+      width:100%;
+      padding:14px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      margin:10px 0;
+    }
+
+    .dashboard{
+      display:grid;
+      grid-template-columns:250px 1fr;
+      gap:20px;
+    }
+
+    .sidebar{
+      background:white;
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
+      height:fit-content;
+    }
+
+    .sidebar a{
+      display:block;
+      padding:12px;
+      margin:8px 0;
+      border-radius:10px;
+      text-decoration:none;
+      color:#333;
+      transition:.3s;
+    }
+
+    .sidebar a:hover{
+      background:#0d6efd;
+      color:white;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .stat{
+      background:white;
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      margin-top:20px;
+    }
+
+    table th{
+      background:#0d6efd;
+      color:white;
+    }
+
+    table th,
+    table td{
+      padding:15px;
+      border-bottom:1px solid #ddd;
+      text-align:left;
+    }
+
+    .video-grid{
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:20px;
+    }
+
+    .video-box{
+      background:white;
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
+    }
+
+    .camera{
+      height:250px;
+      background:#dbe8ff;
+      border-radius:15px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#0d6efd;
+      font-size:24px;
+      margin-bottom:15px;
+    }
+
+    .chat{
+      height:200px;
+      overflow:auto;
+      border:1px solid #ddd;
+      padding:10px;
+      border-radius:10px;
+      margin-bottom:10px;
+    }
+
+    .medicine-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .medicine{
+      background:white;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
+    }
+
+    .medicine img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .medicine-content{
+      padding:20px;
+    }
+
+    .cart{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:#0d6efd;
+      color:white;
+      padding:18px;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:0 5px 15px rgba(0,0,0,.3);
+    }
+
+    footer{
+      background:#0d6efd;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    .socials{
+      margin-top:10px;
+      display:flex;
+      justify-content:center;
+      gap:15px;
+    }
+
+    .socials i{
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    @media(max-width:900px){
+
+      .dashboard{
+        grid-template-columns:1fr;
+      }
+
+      .video-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    <i class="fa-solid fa-heart-pulse"></i>
+    WebMed
+  </div>
+
+  <nav id="navbar">
+
+    <a onclick="showPage('inicio')">Inicio</a>
+    <a onclick="showPage('contacto')">Contacto</a>
+
+  </nav>
+
+</header>
+
+<!-- INICIO -->
+<section id="inicio" class="page active">
+
+  <div class="hero">
+
+    <div class="hero-content">
+
+      <h1>Atención Médica Digital Inteligente</h1>
+
+      <p>
+        Plataforma médica moderna para consultas online,
+        medicamentos, seguros y gestión clínica.
+      </p>
+
+      <button class="btn"
+      onclick="showPage('login')">
+
+        Iniciar Sesión
+
+      </button>
+
+      <button class="btn btn-light"
+      onclick="showPage('registro')">
+
+        Registrarse
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <h2 style="margin-top:40px;">
+    Servicios Destacados
+  </h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <i class="fa-solid fa-user-doctor"></i>
+      <h3>Consulta Online</h3>
+      <p>Atención médica virtual.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-pills"></i>
+      <h3>Medicamentos</h3>
+      <p>Compra online y domicilios.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-shield-heart"></i>
+      <h3>Seguros Médicos</h3>
+      <p>Planes y cobertura.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-calculator"></i>
+      <h3>Calculadora IMC</h3>
+      <p>Calcula tu índice corporal.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-stethoscope"></i>
+      <h3>Verificador Síntomas</h3>
+      <p>Analiza síntomas rápidamente.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+
+  <div class="login-container">
+
+    <div class="login-box">
+
+      <h2>Iniciar Sesión</h2>
+
+      <form id="loginForm">
+
+        <input type="email"
+        id="loginEmail"
+        placeholder="Correo"
+        required>
+
+        <input type="password"
+        id="loginPassword"
+        placeholder="Contraseña"
+        required>
+
+        <button class="btn" type="submit">
+          Ingresar
+        </button>
+
+      </form>
+
+      <br>
+
+      <p>
+        Demo Paciente:
+        paciente@webmed.com / 1234
+      </p>
+
+      <p>
+        Demo Admin:
+        admin@webmed.com / admin123
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- REGISTRO -->
+<section id="registro" class="page">
+
+  <div class="login-container">
+
+    <div class="login-box">
+
+      <h2>Registro</h2>
+
+      <form>
+
+        <input type="text"
+        placeholder="Nombre"
+        required>
+
+        <input type="email"
+        placeholder="Correo"
+        required>
+
+        <input type="password"
+        placeholder="Contraseña"
+        required>
+
+        <select required>
+
+          <option>
+            Rol
+          </option>
+
+          <option>
+            Paciente
+          </option>
+
+          <option>
+            Cuidador
+          </option>
+
+        </select>
+
+        <button class="btn">
+          Registrarse
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+
+  <div class="dashboard">
+
+    <div class="sidebar">
+
+      <a onclick="showPage('dashboard')">
+        Mi Perfil
+      </a>
+
+      <a onclick="showPage('citas')">
+        Agendar Cita
+      </a>
+
+      <a onclick="showPage('historial')">
+        Historial Clínico
+      </a>
+
+      <a onclick="showPage('medicamentos')">
+        Medicamentos
+      </a>
+
+      <a onclick="showPage('recursos')">
+        Recursos Salud
+      </a>
+
+      <a onclick="showPage('seguros')">
+        Seguros
+      </a>
+
+      <a onclick="showPage('pagos')">
+        Pagos
+      </a>
+
+      <a onclick="showPage('feedback')">
+        Retroalimentación
+      </a>
+
+    </div>
+
+    <div>
+
+      <h2>Dashboard Paciente</h2>
+
+      <div class="stats">
+
+        <div class="stat">
+          <h3>Próxima cita</h3>
+          <p>10 Mayo - 3PM</p>
+        </div>
+
+        <div class="stat">
+          <h3>Estado seguro</h3>
+          <p>Activo</p>
+        </div>
+
+        <div class="stat">
+          <h3>Última consulta</h3>
+          <p>Cardiología</p>
+        </div>
+
+      </div>
+
+      <br>
+
+      <div class="card">
+
+        <h3>Notificaciones</h3>
+
+        <p>
+          Tiene una nueva fórmula médica disponible.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CITAS -->
+<section id="citas" class="page">
+
+  <h2>Gestión de Citas</h2>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3>Filtros</h3>
+
+      <select>
+        <option>Especialidad</option>
+        <option>Cardiología</option>
+        <option>Pediatría</option>
+      </select>
+
+      <input type="text"
+      placeholder="Ubicación">
+
+      <button class="btn">
+        Buscar
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Calendario</h3>
+
+      <input type="date">
+
+      <button class="btn">
+        Agendar cita
+      </button>
+
+    </div>
+
+  </div>
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>Médico</th>
+        <th>Especialidad</th>
+        <th>Estado</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>Dra. Laura Gómez</td>
+        <td>Pediatría</td>
+        <td>Pendiente</td>
+      </tr>
+
+      <tr>
+        <td>Dr. Carlos Ruiz</td>
+        <td>Cardiología</td>
+        <td>Aprobada</td>
+      </tr>
+
+      <tr>
+        <td>Dra. Paula Díaz</td>
+        <td>Neurología</td>
+        <td>Cancelada</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</section>
+
+<!-- TELEMEDICINA -->
+<section id="telemedicina" class="page">
+
+  <h2>Telemedicina</h2>
+
+  <div class="video-grid">
+
+    <div class="video-box">
+
+      <div class="camera">
+        Médico / Paciente
+      </div>
+
+      <button class="btn">
+        Micrófono
+      </button>
+
+      <button class="btn">
+        Cámara
+      </button>
+
+      <button class="btn">
+        Finalizar
+      </button>
+
+    </div>
+
+    <div class="video-box">
+
+      <h3>Chat</h3>
+
+      <div class="chat">
+
+        <p><strong>Médico:</strong> ¿Cómo se siente?</p>
+
+        <p><strong>Paciente:</strong> Mejor.</p>
+
+      </div>
+
+      <input type="text"
+      placeholder="Escribir mensaje">
+
+      <br><br>
+
+      <h3>Notas Médicas</h3>
+
+      <textarea rows="5"></textarea>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MEDICAMENTOS -->
+<section id="medicamentos" class="page">
+
+  <h2>Medicamentos</h2>
+
+  <div class="medicine-grid">
+
+    <div class="medicine">
+
+      <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="medicine-content">
+
+        <h3>Paracetamol</h3>
+
+        <p>$12.000 COP</p>
+
+        <p>Stock: 30</p>
+
+        <button class="btn"
+        onclick="addCart('Paracetamol')">
+
+          Agregar al carrito
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="medicine">
+
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="medicine-content">
+
+        <h3>Ibuprofeno</h3>
+
+        <p>$18.000 COP</p>
+
+        <p>Stock: 15</p>
+
+        <button class="btn"
+        onclick="addCart('Ibuprofeno')">
+
+          Agregar al carrito
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SEGUROS -->
+<section id="seguros" class="page">
+
+  <h2>Planes Médicos</h2>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3>Plan Básico</h3>
+
+      <p>Cobertura básica.</p>
+
+      <button class="btn">
+        Contratar
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Plan Premium</h3>
+
+      <p>Cobertura especializada.</p>
+
+      <button class="btn">
+        Contratar
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PAGOS -->
+<section id="pagos" class="page">
+
+  <h2>Pagos y Facturación</h2>
+
+  <div class="card">
+
+    <input type="text"
+    placeholder="Número tarjeta">
+
+    <input type="text"
+    placeholder="Nombre titular">
+
+    <input type="text"
+    placeholder="CVV">
+
+    <button class="btn"
+    onclick="payNow()">
+
+      Realizar Pago
+
+    </button>
+
+  </div>
+
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos" class="page">
+
+  <h2>Recursos de Salud</h2>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <h3>Calculadora IMC</h3>
+
+      <input type="number"
+      id="peso"
+      placeholder="Peso">
+
+      <input type="number"
+      id="altura"
+      placeholder="Altura">
+
+      <button class="btn"
+      onclick="calcularIMC()">
+
+        Calcular
+
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Verificador Síntomas</h3>
+
+      <textarea id="symptoms"></textarea>
+
+      <button class="btn"
+      onclick="verifySymptoms()">
+
+        Analizar
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- HISTORIAL -->
+<section id="historial" class="page">
+
+  <h2>Historial Clínico</h2>
+
+  <div class="card">
+
+    <p>
+      Diagnóstico reciente:
+      Alergia felina.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" class="page">
+
+  <h2>Retroalimentación</h2>
+
+  <div class="card">
+
+    <input type="text"
+    placeholder="Nombre">
+
+    <textarea
+    placeholder="Comentario"></textarea>
+
+    <select>
+
+      <option>⭐</option>
+      <option>⭐⭐</option>
+      <option>⭐⭐⭐</option>
+      <option>⭐⭐⭐⭐</option>
+      <option>⭐⭐⭐⭐⭐</option>
+
+    </select>
+
+    <button class="btn">
+      Enviar
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+
+  <h2>Panel Administrador</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <i class="fa-solid fa-users"></i>
+      <h3>Gestión Usuarios</h3>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-user-doctor"></i>
+      <h3>Validación Médicos</h3>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>Reportes</h3>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-newspaper"></i>
+      <h3>Noticias</h3>
+    </div>
+
+  </div>
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>Usuario</th>
+        <th>Correo</th>
+        <th>Rol</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>Leandro Mendoza</td>
+        <td>paciente@webmed.com</td>
+        <td>Paciente</td>
+      </tr>
+
+      <tr>
+        <td>Administrador</td>
+        <td>admin@webmed.com</td>
+        <td>Admin</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="page">
+
+  <h2>Contacto</h2>
+
+  <div class="card">
+
+    <p>Email: soporte@webmed.com</p>
+
+    <p>Teléfono: +57 3000000000</p>
+
+  </div>
+
+</section>
+
+<div class="cart">
+  <i class="fa-solid fa-cart-shopping"></i>
+</div>
+
+<footer>
+
+  <p>
+    © 2026 WebMed Healthcare
+  </p>
+
+  <div class="socials">
+
+    <i class="fa-brands fa-facebook"></i>
+    <i class="fa-brands fa-instagram"></i>
+    <i class="fa-brands fa-x-twitter"></i>
+
+  </div>
+
+</footer>
+
+<script>
+
+  const navbar =
+  document.getElementById("navbar");
+
+  const users = [
+
+    {
+      email:"paciente@webmed.com",
+      password:"1234",
+      role:"paciente"
+    },
+
+    {
+      email:"admin@webmed.com",
+      password:"admin123",
+      role:"admin"
+    }
+
+  ];
+
+  function showPage(id){
+
+    let pages =
+    document.querySelectorAll(".page");
+
+    pages.forEach(page=>{
+
+      page.classList.remove("active");
+
+    });
+
+    document
+    .getElementById(id)
+    .classList.add("active");
+
+    window.scrollTo(0,0);
+
+  }
+
+  document
+  .getElementById("loginForm")
+  .addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const email =
+    document.getElementById("loginEmail").value;
+
+    const password =
+    document.getElementById("loginPassword").value;
+
+    const user =
+    users.find(u=>
+
+      u.email === email &&
+      u.password === password
+
+    );
+
+    if(user){
+
+      if(user.role === "admin"){
+
+        navbar.innerHTML = `
+
+          <a onclick="showPage('admin')">
+            Administrador
+          </a>
+
+          <a onclick="showPage('dashboard')">
+            Dashboard
+          </a>
+
+          <a onclick="logout()">
+            Cerrar Sesión
+          </a>
+
+        `;
+
+        showPage("admin");
+
+      }
+
+      else{
+
+        navbar.innerHTML = `
+
+          <a onclick="showPage('dashboard')">
+            Dashboard
+          </a>
+
+          <a onclick="showPage('servicios')">
+            Servicios
+          </a>
+
+          <a onclick="showPage('telemedicina')">
+            Médicos
+          </a>
+
+          <a onclick="showPage('seguros')">
+            Seguros
+          </a>
+
+          <a onclick="showPage('medicamentos')">
+            Medicamentos
+          </a>
+
+          <a onclick="showPage('recursos')">
+            Recursos
+          </a>
+
+          <a onclick="logout()">
+            Cerrar Sesión
+          </a>
+
+        `;
+
+        showPage("dashboard");
+
+      }
+
+    }
+
+    else{
+
+      alert(
+        "Credenciales incorrectas"
+      );
+
+    }
+
+  });
+
+  function logout(){
+
+    navbar.innerHTML = `
+
+      <a onclick="showPage('inicio')">
+        Inicio
+      </a>
+
+      <a onclick="showPage('contacto')">
+        Contacto
+      </a>
+
+    `;
+
+    showPage("inicio");
+
+  }
+
+  function addCart(name){
+
+    alert(
+      name + " agregado al carrito"
+    );
+
+  }
+
+  function payNow(){
+
+    alert(
+      "Pago realizado correctamente"
+    );
+
+  }
+
+  function calcularIMC(){
+
+    let peso =
+    document.getElementById("peso").value;
+
+    let altura =
+    document.getElementById("altura").value;
+
+    altura = altura / 100;
+
+    let imc =
+    peso / (altura * altura);
+
+    alert(
+      "Tu IMC es: " + imc.toFixed(2)
+    );
+
+  }
+
+  function verifySymptoms(){
+
+    let symptoms =
+    document.getElementById("symptoms").value;
+
+    if(symptoms.length > 5){
+
+      alert(
+        "Se recomienda consultar un médico."
+      );
+
+    }
+
+    else{
+
+      alert(
+        "Describe mejor tus síntomas."
+      );
+
+    }
+
+  }
+
+</script>
+
+</body>
+</html>
